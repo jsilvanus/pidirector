@@ -236,7 +236,7 @@ export class DirectorEngine {
   }
 
   /**
-   * Deterministic fallback decision engine used when Ollama times out (>800ms) or is offline.
+   * Deterministic fallback decision engine used when Ollama times out (>1000ms) or is offline.
    * Uses Rundown v2 AI instructions, shotRules, preferredCameras, audio telemetry, and spatial zones.
    */
   computeDeterministicDecision(trigger: string): DirectorDecision {
@@ -439,7 +439,7 @@ export class DirectorEngine {
         if (turnController.signal.aborted) {
           throw err;
         }
-        // 800ms watchdog or Ollama offline -> fall back to deterministic Rundown v2 solver
+        // 1000ms watchdog or Ollama offline -> fall back to deterministic Rundown v2 solver
         source = "deterministic-fallback";
         rawDecision = this.computeDeterministicDecision(trigger);
       }
