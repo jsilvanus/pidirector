@@ -5,7 +5,7 @@ Autonomous and semi-autonomous **Local AI Stream Director** (`:3401`) for live w
 ## Key Capabilities
 
 1. **100% Local Inference via Ollama**:
-   - Structured JSON decision loop (`llama3.2:3b` / `qwen2.5:7b-instruct`) with an **800ms watchdog timer** that automatically falls back to deterministic Rundown v2 rules if inference stalls or Ollama is unreachable.
+   - Structured JSON decision loop (`llama3.2:3b` / `qwen2.5:7b-instruct`) with an **1000ms watchdog timer** (`PIDIRECTOR_OLLAMA_TIMEOUT_MS`) that automatically falls back to deterministic Rundown v2 rules if inference stalls or Ollama is unreachable.
 2. **FreeD Camera Motion & Settling Gate (`motion:moving` / `motion:stopped` / `preset:settled`)**:
    - Tracks real-time FreeD motion events from `picam` and `pigateway`.
    - **Never cuts to a moving camera (`isMoving === true`)**.

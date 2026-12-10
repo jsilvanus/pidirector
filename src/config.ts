@@ -58,7 +58,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const ollamaUrl = (env["OLLAMA_URL"] ?? "http://127.0.0.1:11434").replace(/\/+$/, "");
   const fastModel = env["PIDIRECTOR_FAST_MODEL"] ?? "llama3.2:3b";
   const reasoningModel = env["PIDIRECTOR_REASONING_MODEL"] ?? "qwen2.5:7b-instruct";
-  const ollamaTimeoutMs = Number.parseInt(env["PIDIRECTOR_OLLAMA_TIMEOUT_MS"] ?? "800", 10);
+  const ollamaTimeoutMs = Number.parseInt(env["PIDIRECTOR_OLLAMA_TIMEOUT_MS"] ?? "1000", 10);
 
   const ollamaKeepAlive = normalizeKeepAlive(env["PIDIRECTOR_OLLAMA_KEEP_ALIVE"] ?? env["OLLAMA_KEEP_ALIVE"]);
 
@@ -106,7 +106,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     ollamaUrl,
     fastModel,
     reasoningModel,
-    ollamaTimeoutMs: Number.isNaN(ollamaTimeoutMs) ? 800 : ollamaTimeoutMs,
+    ollamaTimeoutMs: Number.isNaN(ollamaTimeoutMs) ? 1000 : ollamaTimeoutMs,
     ollamaKeepAlive,
     mcpUrl,
     mcpToken,
