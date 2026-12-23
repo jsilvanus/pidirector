@@ -1,6 +1,10 @@
 export type DirectorMode = "autonomous" | "advisory" | "manual";
 
+import { readAccessConfig, type AccessConfig } from "./access.js";
+
 export interface AppConfig {
+  /** Access levels (docs/access-levels). */
+  access?: AccessConfig | undefined;
   host: string;
   port: number;
   mode: DirectorMode;
@@ -100,6 +104,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const rollingTranscriptWindow = Number.parseInt(env["PIDIRECTOR_ROLLING_TRANSCRIPTS"] ?? "6", 10);
 
   return {
+    access: readAccessConfig(env, "PIDIRECTOR"),
     host,
     port: Number.isNaN(port) ? 3401 : port,
     mode,

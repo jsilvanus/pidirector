@@ -21,3 +21,11 @@ Autonomous and semi-autonomous **Local AI Stream Director** (`:3401`) for live w
    - **Modes**: `autonomous` (direct execution), `advisory` (co-pilot shot recommendations for human approval), `manual` (observer/standby).
    - **Live Steering (`/api/v1/steer`)**: Natural-language directives, camera locks, camera exclusions, and pacing overrides.
    - **Sub-5ms Preemption (`/api/v1/preempt` & gateway auto-override)**: Immediately aborts in-flight Ollama inferences and pending camera-settle waits when a human operator intervenes.
+
+## Access levels
+
+Shared contract: piecosystem `docs/access-levels.md`. Five levels: view, content-creation, operate, setup, admin.
+
+- `PIDIRECTOR_KEY_<LEVEL>` holds one key per level. `PIDIRECTOR_ACCESS_ENFORCE`: `off` (default, unchanged), `log`, `on`.
+- Start, stop, continue, mode, preempt, evaluate, advisory decisions, broadcast end and dump, and ingest are operate. Steering notes are content-creation. Deleting a steering note is setup.
+- `/health` and `/openapi.json` stay open. The outbound `PIDIRECTOR_MCP_TOKEN` is unaffected.
